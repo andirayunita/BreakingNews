@@ -2,7 +2,7 @@
 //  BreakingNewsUITests.swift
 //  BreakingNewsUITests
 //
-//  Created by ottenandira on 15/12/26.
+//  Created by Andira Yunita on 15/12/26.
 //
 
 import XCTest
