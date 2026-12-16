@@ -2,6 +2,11 @@
 
 Breaking News is an application built with Swift, Programmatic UIKit, and the VIPER architecture pattern, powered by [NewsAPI](https://newsapi.org).
 
+<img width="230" height="450" alt="Screenshot 2026-12-16 at 17 40 37" src="https://github.com/user-attachments/assets/f794059f-35c4-4c49-ae61-264c727569fa" />
+<img width="230" height="450" alt="Screenshot 2026-12-16 at 17 40 46" src="https://github.com/user-attachments/assets/729492c0-aefe-49e0-9265-76a446b103e4" />
+<img width="230" height="450" alt="Screenshot 2026-12-16 at 17 40 54" src="https://github.com/user-attachments/assets/18e5bc7d-2b3f-45c5-a0ac-2097a31c3bfd" />
+<img width="230" height="450" alt="Screenshot 2026-12-16 at 17 41 46" src="https://github.com/user-attachments/assets/542ff865-590d-4779-b803-e4ea09349aa1" />
+
 ## Features
 
 - **News Categories**: Browse available NewsAPI categories (`business`, `entertainment`, `general`, `health`, `science`, `sports`, `technology`).
