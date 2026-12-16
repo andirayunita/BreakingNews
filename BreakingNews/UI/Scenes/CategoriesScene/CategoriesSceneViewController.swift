@@ -43,6 +43,7 @@ final class CategoriesSceneViewController: UIViewController {
             CategoryCell.self,
             forCellWithReuseIdentifier: CategoryCell.reuseIdentifier
         )
+        
         return collectionView
     }()
     

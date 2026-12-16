@@ -7,7 +7,7 @@
 
 import Foundation
 
-protocol APIClientProtocol: Sendable {
+protocol APIClientProtocol {
     func request<T: Decodable>(_ endpoint: NewsAPI) async throws -> T
 }
 

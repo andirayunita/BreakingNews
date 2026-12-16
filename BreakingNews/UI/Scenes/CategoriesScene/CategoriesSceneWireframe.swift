@@ -32,7 +32,10 @@ extension CategoriesSceneWireframe: CategoriesSceneWireframeInterface {
     func navigate(to option: CategoriesSceneNavigation) {
         switch option {
         case .sources(let category):
-            print("=== navigate to source page soon")
+            let wireframe = SourceListSceneWireframe()
+            let viewController = wireframe.viewController
+            viewController.category = category
+            navigationController?.pushViewController(viewController, animated: true)
         }
     }
 }
