@@ -15,9 +15,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = (scene as? UIWindowScene) else { return }
         
-        let initialViewController = ArticleListSceneWireframe().viewController
-        initialViewController.view.backgroundColor = .blue
-        initialViewController.title = "Breaking News"
+        let initialViewController = CategoriesSceneWireframe().viewController
         
         let navigationController = UINavigationController(rootViewController: initialViewController)
         let window = UIWindow(windowScene: windowScene)
