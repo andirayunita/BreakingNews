@@ -33,7 +33,7 @@ cd BreakingNews
 ```
 
 2. **Configure your NewsAPI key**
-Open `Secrets.xcconfig` and replace `YOUR_NEWSAPI_KEY_HERE` with your key from https://newsapi.org.
+Open `BreakingNews/Application/Secrets.xcconfig` and replace `YOUR_NEWSAPI_KEY_HERE` with your key from https://newsapi.org.
 
 3. **Open and run in Xcode**
 Open BreakingNews.xcodeproj. Then, select an iOS Simulator and press Cmd + R to run.
