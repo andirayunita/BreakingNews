@@ -12,7 +12,7 @@ struct Config {
         static let baseUrl: URL = {
             if let urlString = Bundle.main.infoDictionary?["BASE_URL"] as? String,
                let url = URL(string: urlString),
-               url.scheme == nil {
+               url.scheme != nil {
                 return url
             }
             return URL(string: "https://newsapi.org")!

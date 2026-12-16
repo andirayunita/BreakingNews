@@ -24,9 +24,6 @@ final class SourceListScenePresenter {
     private var currentQuery: String = ""
     
     private let pageSize = 10
-    private var isLoadingMore = false
-    private var searchTask: Task<Void, Never>?
-    private var paginationTask: Task<Void, Never>?
 
     // MARK: - Lifecycle -
 
@@ -55,41 +52,26 @@ extension SourceListScenePresenter: SourceListScenePresenterInterface {
     }
     
     func didSearch(query: String) {
-        searchTask?.cancel()
-        searchTask = Task { @MainActor [weak self] in
-            try? await Task.sleep(nanoseconds: 300_000_000)
-            guard !Task.isCancelled, let self else { return }
-            self.currentQuery = query.trimmingCharacters(in: .whitespacesAndNewlines)
-            self.applyFilterAndResetPagination()
-        }
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard trimmed != currentQuery else { return }
+        currentQuery = trimmed
+        applyFilterAndResetPagination()
     }
     
     func didPullToRefresh() {
         fetchSources(showFullLoading: false)
     }
     
-    func didTapRetry() {
-        fetchSources(showFullLoading: true)
-    }
-    
     func loadMoreIfNeeded(at index: Int) {
-        guard !isLoadingMore, index >= displayedSources.count - 3, displayedSources.count < filteredSources.count else {
+        guard index >= displayedSources.count - 3, displayedSources.count < filteredSources.count else {
             return
         }
         
-        isLoadingMore = true
-        view.showFooterLoading(true)
+        let nextEnd = min(displayedSources.count + pageSize, filteredSources.count)
+        displayedSources = Array(filteredSources.prefix(nextEnd))
         
-        paginationTask?.cancel()
-        paginationTask = Task { @MainActor [weak self] in
-            try? await Task.sleep(nanoseconds: 250_000_000)
-            guard !Task.isCancelled, let self else { return }
-            
-            let nextEnd = min(self.displayedSources.count + self.pageSize, self.filteredSources.count)
-            self.displayedSources = Array(self.filteredSources.prefix(nextEnd))
-            self.isLoadingMore = false
-            self.view.showFooterLoading(false)
-            self.view.reloadData()
+        DispatchQueue.main.async { [weak self] in
+            self?.view.reloadData()
         }
     }
     

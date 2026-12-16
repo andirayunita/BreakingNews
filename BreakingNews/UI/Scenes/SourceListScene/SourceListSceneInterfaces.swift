@@ -22,7 +22,6 @@ protocol SourceListSceneViewInterface: ViewInterface {
     func hideEmptyState()
     func setTitle(_ title: String)
     func reloadData()
-    func showFooterLoading(_ isLoading: Bool)
     func showEmptyState(systemImage: String, message: String)
     func showLoading(_ isLoading: Bool)
 }
@@ -32,7 +31,6 @@ protocol SourceListScenePresenterInterface: PresenterInterface {
     func didSearch(query: String)
     func didSelectRow(at index: Int)
     func didPullToRefresh()
-    func didTapRetry()
     func loadMoreIfNeeded(at index: Int)
     func loadSources(category: NewsCategory?)
     func source(at index: Int) -> NewsSource

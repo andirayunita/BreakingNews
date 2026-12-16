@@ -7,7 +7,7 @@ Breaking News is an application built with Swift, Programmatic UIKit, and the VI
 - **News Categories**: Browse available NewsAPI categories (`business`, `entertainment`, `general`, `health`, `science`, `sports`, `technology`).
 - **News Sources**: View sources filtered by category.
 - **News Articles**: View articles for a selected source.
-- **Article Detail**: Read full articles inside an in-app `WKWebView` with loading progress and error handling.
+- **Article Detail**: Full articles inside an in-app `WKWebView` with loading progress and error handling.
 
 ## Tech Stack & Architecture
 
@@ -18,7 +18,7 @@ Breaking News is an application built with Swift, Programmatic UIKit, and the VI
 - **Image Loading**: [Kingfisher](https://github.com/onevcat/Kingfisher)
 - **Web View**: `WebKit` (`WKWebView`)
 - **Dependency Manager**: Swift Package Manager (SPM)
-- **Testing**: `XCTest` / `Swift Testing`
+- **Testing**: `XCTest`
 
 ## Requirements
 
@@ -36,4 +36,4 @@ cd BreakingNews
 Open `Secrets.xcconfig` and replace `YOUR_NEWSAPI_KEY_HERE` with your key from https://newsapi.org.
 
 3. **Open and run in Xcode**
-Open BreakingNews.xcodeproj. Wait for Swift Package Manager to resolve SnapKit and Kingfisher. Then, select an iOS Simulator and press Cmd + R to run, or Cmd + U to run unit tests
+Open BreakingNews.xcodeproj. Then, select an iOS Simulator and press Cmd + R to run.

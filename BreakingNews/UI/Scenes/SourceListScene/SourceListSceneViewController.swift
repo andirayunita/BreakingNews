@@ -53,7 +53,7 @@ final class SourceListSceneViewController: UIViewController {
             SourceTableViewCell.self,
             forCellReuseIdentifier: SourceTableViewCell.reuseIdentifier
         )
-        tableView.tableFooterView = footerLoadingView
+        
         return tableView
     }()
     
@@ -78,8 +78,6 @@ final class SourceListSceneViewController: UIViewController {
         
         return view
     }()
-    
-    private let footerLoadingView = FooterLoadingView()
     
     private let activityIndicator: UIActivityIndicatorView = {
         let indicator = UIActivityIndicatorView(style: .medium)
@@ -118,10 +116,6 @@ extension SourceListSceneViewController: SourceListSceneViewInterface {
             activityIndicator.stopAnimating()
             refreshControl.endRefreshing()
         }
-    }
-    
-    func showFooterLoading(_ isLoading: Bool) {
-        footerLoadingView.setLoading(isLoading)
     }
     
     func showEmptyState(systemImage: String, message: String) {
