@@ -47,6 +47,59 @@ final class NewsAPIDecodingTests: XCTestCase {
         XCTAssertEqual(response.articles.first?.source?.name, "MacRumors")
     }
     
+    func test_networking_decodesSourcesOn200() async throws {
+        let hasAPIKey = Config.API.apiKey != nil
+        try XCTSkipIf(!hasAPIKey, "Skipped when placeholder API key is set")
+        
+        let json = """
+            {
+              "status": "ok",
+              "sources": [
+                {
+                  "id": "the-verge",
+                  "name": "The Verge",
+                  "description": "Tech news",
+                  "url": "https://www.theverge.com",
+                  "category": "technology",
+                  "language": "en",
+                  "country": "us"
+                }
+              ]
+            }
+            """.data(using: .utf8)!
+        
+        let networking = makeMockNetworking(statusCode: 200, data: json, error: nil)
+        let response: SourcesResponse = try await networking.request(.sources(category: "technology"))
+        
+        XCTAssertEqual(response.status, "ok")
+        XCTAssertEqual(response.sources?.first?.id, "the-verge")
+    }
+    
+    func test_newsAPI_sourcesBuildsCorrectURLRequest() throws {
+        let hasAPIKey = Config.API.apiKey != nil
+        try XCTSkipIf(!hasAPIKey, "Skipped when placeholder API key is set")
+        
+        let request = try NewsAPI.sources(category: "technology").makeURLRequest()
+        
+        XCTAssertEqual(request.url?.path, "/v2/top-headlines/sources")
+        XCTAssertTrue(request.url?.absoluteString.contains("category=technology") == true)
+    }
+    
+    func test_newsAPI_articlesBuildsCorrectURLRequest() throws {
+        let hasAPIKey = Config.API.apiKey != nil
+        try XCTSkipIf(!hasAPIKey, "Skipped when placeholder API key is set")
+        
+        let request = try NewsAPI.articles(sourceId: "bbc-news", query: "  ", page: 1, pageSize: 20).makeURLRequest()
+        
+        XCTAssertEqual(request.httpMethod, "GET")
+        XCTAssertEqual(request.url?.path, "/v2/everything")
+        XCTAssertNotNil(request.value(forHTTPHeaderField: "X-Api-Key"))
+        
+        let urlString = request.url?.absoluteString ?? ""
+        XCTAssertTrue(urlString.contains("sources=bbc-news"))
+        XCTAssertFalse(urlString.contains("q="))
+    }
+    
     // MARK: - Negative Tests -
     
     func test_decodeArticlesResponse_throwsOnMalformedJSON() {
@@ -89,6 +142,71 @@ final class NewsAPIDecodingTests: XCTestCase {
             XCTFail("Expected NetworkError.noInternet")
         } catch let error as NetworkError {
             XCTAssertEqual(error, .noInternet)
+        }
+    }
+    
+    func test_networking_mapsDecodingErrorOnInvalidJSON() async throws {
+        let hasAPIKey = Config.API.apiKey != nil
+        try XCTSkipIf(!hasAPIKey, "Skipped when placeholder API key is set")
+        
+        let badData = "{ bad json }".data(using: .utf8)!
+        let networking = makeMockNetworking(statusCode: 200, data: badData, error: nil)
+        
+        do {
+            let _: SourcesResponse = try await networking.request(.sources(category: "technology"))
+            XCTFail("Expected decodingFailed error")
+        } catch let error as NetworkError {
+            XCTAssertEqual(error, .decodingFailed)
+        }
+    }
+    
+    func test_networking_maps401UnauthorizedError() async throws {
+        let hasAPIKey = Config.API.apiKey != nil
+        try XCTSkipIf(!hasAPIKey, "Skipped when placeholder API key is set")
+        
+        let errorJSON = """
+        {
+          "status": "error",
+          "code": "apiKeyInvalid",
+          "message": "Your API key is invalid."
+        }
+        """.data(using: .utf8)!
+        
+        let networking = makeMockNetworking(statusCode: 401, data: errorJSON, error: nil)
+        
+        do {
+            let _: SourcesResponse = try await networking.request(.sources(category: "technology"))
+            XCTFail("Expected unauthorized error")
+        } catch let error as NetworkError {
+            XCTAssertEqual(error, .unauthorized(code: .apiKeyInvalid, message: "Your API key is invalid."))
+        }
+    }
+    
+    func test_networking_maps500ServerError() async throws {
+        let hasAPIKey = Config.API.apiKey != nil
+        try XCTSkipIf(!hasAPIKey, "Skipped when placeholder API key is set")
+    
+        let networking = makeMockNetworking(statusCode: 500, data: Data(), error: nil)
+    
+        do {
+            let _: SourcesResponse = try await networking.request(.sources(category: "technology"))
+            XCTFail("Expected serverError")
+        } catch let error as NetworkError {
+            XCTAssertEqual(error, .serverError(statusCode: 500, message: "Server error (500)."))
+        }
+    }
+    
+    func test_networking_mapsTimeoutError() async throws {
+        let hasAPIKey = Config.API.apiKey != nil
+        try XCTSkipIf(!hasAPIKey, "Skipped when placeholder API key is set")
+    
+        let networking = makeMockNetworking(statusCode: 200, data: nil, error: URLError(.timedOut))
+    
+        do {
+            let _: SourcesResponse = try await networking.request(.sources(category: "technology"))
+            XCTFail("Expected timeout error")
+        } catch let error as NetworkError {
+            XCTAssertEqual(error, .timeout)
         }
     }
 }
