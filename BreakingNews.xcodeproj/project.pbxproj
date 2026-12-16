@@ -35,26 +35,21 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		834DD53930D1580900C833BD /* Exceptions for "BreakingNews" folder in "BreakingNews" target */ = {
+		83323DDE30D195F1007EE47B /* Exceptions for "BreakingNews" folder in "BreakingNews" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Info.plist,
-				Secrets.xcconfig,
+				Application/Info.plist,
+				Application/Secrets.xcconfig,
 			);
 			target = 834DD51030D1580700C833BD /* BreakingNews */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		83323D6930D18B2C007EE47B /* Base */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Base;
-			sourceTree = "<group>";
-		};
-		834DD51330D1580700C833BD /* BreakingNews */ = {
+		83323DD230D195F1007EE47B /* BreakingNews */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				834DD53930D1580900C833BD /* Exceptions for "BreakingNews" folder in "BreakingNews" target */,
+				83323DDE30D195F1007EE47B /* Exceptions for "BreakingNews" folder in "BreakingNews" target */,
 			);
 			path = BreakingNews;
 			sourceTree = "<group>";
@@ -101,8 +96,7 @@
 		834DD50830D1580700C833BD = {
 			isa = PBXGroup;
 			children = (
-				83323D6930D18B2C007EE47B /* Base */,
-				834DD51330D1580700C833BD /* BreakingNews */,
+				83323DD230D195F1007EE47B /* BreakingNews */,
 				834DD52A30D1580900C833BD /* BreakingNewsTests */,
 				834DD53430D1580900C833BD /* BreakingNewsUITests */,
 				834DD51230D1580700C833BD /* Products */,
@@ -135,8 +129,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				83323D6930D18B2C007EE47B /* Base */,
-				834DD51330D1580700C833BD /* BreakingNews */,
+				83323DD230D195F1007EE47B /* BreakingNews */,
 			);
 			name = BreakingNews;
 			packageProductDependencies = (
@@ -312,7 +305,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 7F5CYD2N4Z;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = BreakingNews/Info.plist;
+				INFOPLIST_FILE = BreakingNews/Application/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIStatusBarStyle = "";
@@ -345,7 +338,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 7F5CYD2N4Z;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = BreakingNews/Info.plist;
+				INFOPLIST_FILE = BreakingNews/Application/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIStatusBarStyle = "";
@@ -371,8 +364,8 @@
 		};
 		834DD53D30D1580900C833BD /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReferenceAnchor = 834DD51330D1580700C833BD /* BreakingNews */;
-			baseConfigurationReferenceRelativePath = Secrets.xcconfig;
+			baseConfigurationReferenceAnchor = 83323DD230D195F1007EE47B /* BreakingNews */;
+			baseConfigurationReferenceRelativePath = Application/Secrets.xcconfig;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -437,8 +430,8 @@
 		};
 		834DD53E30D1580900C833BD /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReferenceAnchor = 834DD51330D1580700C833BD /* BreakingNews */;
-			baseConfigurationReferenceRelativePath = Secrets.xcconfig;
+			baseConfigurationReferenceAnchor = 83323DD230D195F1007EE47B /* BreakingNews */;
+			baseConfigurationReferenceRelativePath = Application/Secrets.xcconfig;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;

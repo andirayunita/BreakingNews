@@ -15,6 +15,3 @@ xcuserdata/
 # Swift Package Manager
 .swiftpm/
 Package.resolved
-
-# Secrets
-Secrets.xcconfig

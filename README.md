@@ -30,12 +30,10 @@ macOS with Xcode 16.0+, iOS 16.0+, and valid API key from https://newsapi.org
 ```bash
 git clone https://github.com/andirayunita/BreakingNews.git
 cd BreakingNews
+```
 
-2. Configure your NewsAPI key
-Copy the example config file and replace the placeholder with your NewsAPI key:
-	cp Secrets.xcconfig.example Secrets.xcconfig
-Edit Secrets.xcconfig:
-	NEWS_API_KEY = your_newsapi_key_here
+2. **Configure your NewsAPI key**
+Open `Secrets.xcconfig` and replace `YOUR_NEWSAPI_KEY_HERE` with your key from https://newsapi.org.
 
-3. Open and run in Xcode
+3. **Open and run in Xcode**
 Open BreakingNews.xcodeproj. Wait for Swift Package Manager to resolve SnapKit and Kingfisher. Then, select an iOS Simulator and press Cmd + R to run, or Cmd + U to run unit tests

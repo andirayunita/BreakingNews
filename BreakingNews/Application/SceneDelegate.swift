@@ -15,11 +15,11 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = (scene as? UIWindowScene) else { return }
         
-        let placeholderViewController = UIViewController()
-        placeholderViewController.view.backgroundColor = .blue
-        placeholderViewController.title = "Breaking News"
+        let initialViewController = ArticleListSceneWireframe().viewController
+        initialViewController.view.backgroundColor = .blue
+        initialViewController.title = "Breaking News"
         
-        let navigationController = UINavigationController(rootViewController: placeholderViewController)
+        let navigationController = UINavigationController(rootViewController: initialViewController)
         let window = UIWindow(windowScene: windowScene)
         window.rootViewController = navigationController
         self.window = window
