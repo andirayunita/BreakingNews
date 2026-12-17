@@ -40,7 +40,7 @@ final class CategoriesSceneViewController: UIViewController {
         collectionView.dataSource = categoryDataSource
         collectionView.delegate = self
         collectionView.register(
-            CategoryCell.self,
+            UINib(nibName: "CategoryCell", bundle: nil),
             forCellWithReuseIdentifier: CategoryCell.reuseIdentifier
         )
         
