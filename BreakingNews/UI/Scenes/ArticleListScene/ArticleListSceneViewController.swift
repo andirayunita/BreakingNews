@@ -56,7 +56,7 @@ final class ArticleListSceneViewController: UIViewController {
         tableView.tableFooterView = footerLoadingView
         
         tableView.register(
-            ArticleTableViewCell.self,
+            UINib(nibName: "ArticleTableViewCell", bundle: nil),
             forCellReuseIdentifier: ArticleTableViewCell.reuseIdentifier
         )
         

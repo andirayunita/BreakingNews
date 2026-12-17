@@ -17,45 +17,12 @@ final class SourceListSceneViewController: UIViewController {
     var presenter: SourceListScenePresenterInterface!
     var category: NewsCategory?
     
+    // MARK: - IBOutlets -
+    
+    @IBOutlet weak var activityIndicator: UIActivityIndicatorView!
+    @IBOutlet weak var sourceTableView: UITableView!
+    
     // MARK: - UI Properties -
-    
-    private lazy var mainContainerView: UIView = {
-        let view = UIView()
-        view.backgroundColor = .systemBackground
-        
-        view.addSubview(sourceTableView)
-        sourceTableView.snp.makeConstraints { make in
-            make.edges.equalToSuperview()
-        }
-        
-        view.addSubview(emptyStateView)
-        emptyStateView.snp.makeConstraints { make in
-            make.center.equalToSuperview()
-            make.leading.trailing.equalToSuperview().inset(32)
-        }
-        
-        view.addSubview(activityIndicator)
-        activityIndicator.snp.makeConstraints { make in
-            make.center.equalToSuperview()
-        }
-        
-        return view
-    }()
-    
-    private lazy var sourceTableView: UITableView = {
-        let tableView = UITableView()
-        tableView.dataSource = self
-        tableView.delegate = self
-        tableView.estimatedRowHeight = 96
-        tableView.refreshControl = refreshControl
-        tableView.rowHeight = UITableView.automaticDimension
-        tableView.register(
-            SourceTableViewCell.self,
-            forCellReuseIdentifier: SourceTableViewCell.reuseIdentifier
-        )
-        
-        return tableView
-    }()
     
     private lazy var searchController: UISearchController = {
         let controller = UISearchController(searchResultsController: nil)
@@ -77,12 +44,6 @@ final class SourceListSceneViewController: UIViewController {
         view.isHidden = true
         
         return view
-    }()
-    
-    private let activityIndicator: UIActivityIndicatorView = {
-        let indicator = UIActivityIndicatorView(style: .medium)
-        indicator.hidesWhenStopped = true
-        return indicator
     }()
 
     // MARK: - Lifecycle -
@@ -172,10 +133,20 @@ private extension SourceListSceneViewController {
     }
     
     func makeUI() {
-        view.backgroundColor = .systemBackground
-        view.addSubview(mainContainerView)
-        mainContainerView.snp.makeConstraints { make in
-            make.edges.equalToSuperview()
+        sourceTableView.dataSource = self
+        sourceTableView.delegate = self
+        sourceTableView.estimatedRowHeight = 96
+        sourceTableView.refreshControl = refreshControl
+        sourceTableView.rowHeight = UITableView.automaticDimension
+        sourceTableView.register(
+            UINib(nibName: "SourceTableViewCell", bundle: nil),
+            forCellReuseIdentifier: SourceTableViewCell.reuseIdentifier
+        )
+        
+        view.addSubview(emptyStateView)
+        emptyStateView.snp.makeConstraints { make in
+            make.center.equalToSuperview()
+            make.leading.trailing.equalToSuperview().inset(32)
         }
     }
     
