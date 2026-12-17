@@ -9,12 +9,7 @@
 
 import UIKit
 
-enum ArticleDetailSceneNavigation {
-    case previous
-}
-
 protocol ArticleDetailSceneWireframeInterface: WireframeInterface {
-    func navigate(to option: ArticleDetailSceneNavigation)
 }
 
 protocol ArticleDetailSceneViewInterface: ViewInterface {

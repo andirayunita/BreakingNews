@@ -5,7 +5,6 @@
 //  Created by Andira Yunita on 16/12/26.
 //
 
-import SnapKit
 import UIKit
 
 final class SourceTableViewCell: UITableViewCell {

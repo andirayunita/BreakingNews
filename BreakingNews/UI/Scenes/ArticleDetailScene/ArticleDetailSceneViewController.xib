@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ArticleDetailSceneViewController" customModule="BreakingNews" customModuleProvider="target">
+            <connections>
+                <outlet property="errorContainerView" destination="PDi-GH-55C" id="4DO-jK-BN0"/>
+                <outlet property="errorLabel" destination="OXw-YM-u1G" id="PeO-SD-D0R"/>
+                <outlet property="progressView" destination="Djo-Zi-Nnj" id="9BW-Di-STr"/>
+                <outlet property="view" destination="iN0-l3-epB" id="Yxh-w5-GOP"/>
+                <outlet property="webView" destination="KSO-nA-KzX" id="fBq-Oz-qkQ"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <wkWebView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="KSO-nA-KzX" userLabel="webView">
+                    <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                    <color key="backgroundColor" red="0.36078431370000003" green="0.38823529410000002" blue="0.4039215686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <wkWebViewConfiguration key="configuration">
+                        <audiovisualMediaTypes key="mediaTypesRequiringUserActionForPlayback" none="YES"/>
+                        <wkPreferences key="preferences"/>
+                    </wkWebViewConfiguration>
+                </wkWebView>
+                <progressView hidden="YES" opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" progressViewStyle="bar" progress="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="Djo-Zi-Nnj" userLabel="progressView">
+                    <rect key="frame" x="0.0" y="118" width="393" height="3"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="2" id="nAH-ff-H9P"/>
+                    </constraints>
+                </progressView>
+                <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="PDi-GH-55C" userLabel="errorContainerView">
+                    <rect key="frame" x="24" y="417" width="345" height="18"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="OXw-YM-u1G" userLabel="errorLabel">
+                            <rect key="frame" x="154" y="0.0" width="37.333333333333343" height="18"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                </stackView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="KSO-nA-KzX" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="4e1-Tf-tPQ"/>
+                <constraint firstItem="Djo-Zi-Nnj" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="679-ID-vh6"/>
+                <constraint firstItem="PDi-GH-55C" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="24" id="6qk-2b-DSn"/>
+                <constraint firstAttribute="trailing" secondItem="KSO-nA-KzX" secondAttribute="trailing" id="AWf-vs-05G"/>
+                <constraint firstItem="KSO-nA-KzX" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="AqF-OG-RmD"/>
+                <constraint firstItem="Djo-Zi-Nnj" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="atv-gw-0Wa"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="PDi-GH-55C" secondAttribute="trailing" constant="24" id="fNp-pY-8hT"/>
+                <constraint firstAttribute="trailing" secondItem="Djo-Zi-Nnj" secondAttribute="trailing" id="nvi-ok-XCv"/>
+                <constraint firstItem="PDi-GH-55C" firstAttribute="centerY" secondItem="iN0-l3-epB" secondAttribute="centerY" id="sF7-Sa-zie"/>
+                <constraint firstAttribute="bottom" secondItem="KSO-nA-KzX" secondAttribute="bottom" id="zsh-lF-IrP"/>
+            </constraints>
+            <point key="canvasLocation" x="37" y="68"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

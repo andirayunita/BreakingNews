@@ -30,10 +30,4 @@ final class ArticleDetailSceneWireframe: BaseWireframe<ArticleDetailSceneViewCon
 // MARK: - Extensions -
 
 extension ArticleDetailSceneWireframe: ArticleDetailSceneWireframeInterface {
-    func navigate(to option: ArticleDetailSceneNavigation) {
-        switch option {
-        case .previous:
-            navigationController?.popViewController(animated: true)
-        }
-    }
 }

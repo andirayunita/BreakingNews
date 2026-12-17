@@ -37,9 +37,6 @@ extension SourceListSceneWireframe: SourceListSceneWireframeInterface {
             viewController.sourceId = source.id
             viewController.sourceName = source.name
             navigationController?.pushViewController(viewController, animated: true)
-            
-        case .previous:
-            navigationController?.popViewController(animated: true)
         }
     }
 }

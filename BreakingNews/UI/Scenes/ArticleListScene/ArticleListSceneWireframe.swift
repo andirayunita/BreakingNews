@@ -37,9 +37,6 @@ extension ArticleListSceneWireframe: ArticleListSceneWireframeInterface {
             viewController.urlString = urlString
             viewController.articleTitle = title
             navigationController?.pushViewController(viewController, animated: true)
-            
-        case .previous:
-            navigationController?.popViewController(animated: true)
         }
     }
 }

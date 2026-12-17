@@ -19,61 +19,16 @@ final class ArticleListSceneViewController: UIViewController {
     var sourceId: String?
     var sourceName: String?
     
-    // MARK: - UI Properties -
+    // MARK: - IBOutlets -
     
-    private lazy var mainContainerView: UIView = {
-        let view = UIView()
-        view.backgroundColor = .systemBackground
-        
-        view.addSubview(articleTableView)
-        articleTableView.snp.makeConstraints { make in
-            make.edges.equalToSuperview()
-        }
-        
-        view.addSubview(emptyStateView)
-        emptyStateView.snp.makeConstraints { make in
-            make.center.equalToSuperview()
-            make.leading.trailing.equalToSuperview().inset(32)
-        }
-        
-        view.addSubview(activityIndicator)
-        activityIndicator.snp.makeConstraints { make in
-            make.center.equalToSuperview()
-        }
-        
-        return view
-    }()
-    
-    private lazy var articleTableView: UITableView = {
-        let tableView = UITableView()
-        tableView.dataSource = self
-        tableView.delegate = self
-        tableView.estimatedRowHeight = 320
-        tableView.rowHeight = UITableView.automaticDimension
-        tableView.refreshControl = refreshControl
-        tableView.separatorInset = UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 16)
-        tableView.separatorStyle = .singleLine
-        tableView.tableFooterView = footerLoadingView
-        
-        tableView.register(
-            UINib(nibName: "ArticleTableViewCell", bundle: nil),
-            forCellReuseIdentifier: ArticleTableViewCell.reuseIdentifier
-        )
-        
-        return tableView
-    }()
-    
-    private let activityIndicator: UIActivityIndicatorView = {
-        let indicator = UIActivityIndicatorView(style: .medium)
-        indicator.hidesWhenStopped = true
-        
-        return indicator
-    }()
+    @IBOutlet weak var articleTableView: UITableView!
+    @IBOutlet weak var activityIndicator: UIActivityIndicatorView!
     
     private lazy var searchController: UISearchController = {
         let controller = UISearchController(searchResultsController: nil)
-        controller.searchResultsUpdater = self
+        controller.hidesNavigationBarDuringPresentation = false
         controller.obscuresBackgroundDuringPresentation = false
+        controller.searchResultsUpdater = self
         controller.searchBar.placeholder = "Search article..."
         
         return controller
@@ -101,6 +56,7 @@ final class ArticleListSceneViewController: UIViewController {
         super.viewDidLoad()
         configureNavbar()
         makeUI()
+        presenter.viewDidLoad()
         presenter.loadArticles(sourceId: sourceId, sourceName: sourceName)
     }
 }
@@ -189,10 +145,21 @@ private extension ArticleListSceneViewController {
     }
     
     func makeUI() {
-        view.backgroundColor = .systemBackground
-        view.addSubview(mainContainerView)
-        mainContainerView.snp.makeConstraints { make in
-            make.edges.equalToSuperview()
+        articleTableView.dataSource = self
+        articleTableView.delegate = self
+        articleTableView.estimatedRowHeight = 320
+        articleTableView.rowHeight = UITableView.automaticDimension
+        articleTableView.refreshControl = refreshControl
+        articleTableView.tableFooterView = footerLoadingView
+        articleTableView.register(
+            UINib(nibName: "ArticleTableViewCell", bundle: nil),
+            forCellReuseIdentifier: ArticleTableViewCell.reuseIdentifier
+        )
+        
+        view.addSubview(emptyStateView)
+        emptyStateView.snp.makeConstraints { make in
+            make.center.equalToSuperview()
+            make.leading.trailing.equalToSuperview().inset(32)
         }
     }
     

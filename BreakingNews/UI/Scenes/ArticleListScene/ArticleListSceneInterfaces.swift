@@ -11,7 +11,6 @@ import UIKit
 
 enum ArticleListSceneNavigation {
     case articleDetail(urlString: String, title: String)
-    case previous
 }
 
 protocol ArticleListSceneWireframeInterface: WireframeInterface {

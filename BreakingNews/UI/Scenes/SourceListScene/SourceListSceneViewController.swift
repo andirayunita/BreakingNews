@@ -26,6 +26,7 @@ final class SourceListSceneViewController: UIViewController {
     
     private lazy var searchController: UISearchController = {
         let controller = UISearchController(searchResultsController: nil)
+        controller.hidesNavigationBarDuringPresentation = false
         controller.obscuresBackgroundDuringPresentation = false
         controller.searchBar.placeholder = "Search news source..."
         controller.searchResultsUpdater = self

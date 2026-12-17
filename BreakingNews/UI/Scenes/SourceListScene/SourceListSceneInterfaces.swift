@@ -11,7 +11,6 @@ import UIKit
 
 enum SourceListSceneNavigation {
     case articles(source: NewsSource)
-    case previous
 }
 
 protocol SourceListSceneWireframeInterface: WireframeInterface {

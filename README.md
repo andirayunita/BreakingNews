@@ -1,6 +1,6 @@
 # BreakingNews
 
-Breaking News is an application built with Swift, Programmatic UIKit, and the VIPER architecture pattern, powered by [NewsAPI](https://newsapi.org).
+Breaking News is an application built with Swift, XIB & Programmatic UIKit, and the VIPER architecture pattern, powered by [NewsAPI](https://newsapi.org).
 
 <img width="230" height="450" alt="Screenshot 2026-12-16 at 17 40 37" src="https://github.com/user-attachments/assets/f794059f-35c4-4c49-ae61-264c727569fa" />
 <img width="230" height="450" alt="Screenshot 2026-12-16 at 17 40 46" src="https://github.com/user-attachments/assets/729492c0-aefe-49e0-9265-76a446b103e4" />
@@ -17,7 +17,7 @@ Breaking News is an application built with Swift, Programmatic UIKit, and the VI
 ## Tech Stack & Architecture
 
 - **Language**: Swift
-- **UI**: Programmatic UIKit + [SnapKit](https://github.com/SnapKit/SnapKit) (no Storyboards/XIBs)
+- **UI**: XIB, Programmatic UIKit + [SnapKit](https://github.com/SnapKit/SnapKit)
 - **Architecture**: VIPER
 - **Networking**: Native `URLSession` (`async/await` + `Codable`)
 - **Image Loading**: [Kingfisher](https://github.com/onevcat/Kingfisher)
